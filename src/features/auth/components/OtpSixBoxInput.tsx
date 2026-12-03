@@ -63,7 +63,7 @@ export function OtpSixBoxInput({
   };
 
   return (
-    <div className="flex items-center justify-between gap-2" role="group" aria-label="6-digit OTP code">
+    <div className="flex items-center justify-between gap-1.5" role="group" aria-label="6-digit OTP code">
       {digits.map((digit, index) => (
         <input
           key={index}
@@ -81,7 +81,7 @@ export function OtpSixBoxInput({
           onKeyDown={(e) => handleKeyDown(index, e)}
           onPaste={handlePaste}
           className={cn(
-            'tap-target h-12 w-11 rounded-xl border bg-card text-center text-lg font-bold text-foreground shadow-sm transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:h-13 sm:w-12',
+            'min-h-[44px] h-12 min-w-0 flex-1 max-w-[46px] rounded-xl border bg-card text-center text-lg font-bold text-foreground shadow-sm transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
             hasError ? 'border-destructive focus-visible:ring-destructive' : 'border-input',
           )}
         />

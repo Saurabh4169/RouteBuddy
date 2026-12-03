@@ -38,26 +38,31 @@ export function AccountFeatureSheet({ activeSheet, onClose }: AccountFeatureShee
 
   return (
     <Sheet open={Boolean(activeSheet)} onOpenChange={(open) => !open && onClose()}>
-      <SheetContent side="bottom" className="mx-auto max-w-[393px] rounded-t-3xl pb-8">
+      <SheetContent
+        side="bottom"
+        className="rounded-t-3xl pb-[max(1.5rem,env(safe-area-inset-bottom))]"
+      >
         {activeSheet === 'payment' ? (
           <div className="space-y-4">
             <SheetHeader>
               <SheetTitle>Payment Methods</SheetTitle>
             </SheetHeader>
             <div className="space-y-2.5 text-sm">
-              <div className="flex items-center justify-between rounded-xl border border-border p-3.5">
-                <div>
+              <div className="flex items-center justify-between gap-3 rounded-xl border border-border p-3.5">
+                <div className="min-w-0 flex-1">
                   <p className="font-semibold">UPI AutoPay (GPay / PhonePe)</p>
                   <p className="text-xs text-muted-foreground">Used for monthly Noida passes</p>
                 </div>
                 <Switch checked={upiAutoPay} onCheckedChange={setUpiAutoPay} />
               </div>
-              <div className="flex items-center justify-between rounded-xl border border-border p-3.5">
-                <div>
+              <div className="flex items-center justify-between gap-3 rounded-xl border border-border p-3.5">
+                <div className="min-w-0 flex-1">
                   <p className="font-semibold">RouteBuddy Credits</p>
                   <p className="text-xs text-muted-foreground">Available balance: {formatINR(150)}</p>
                 </div>
-                <Badge variant="success">Active</Badge>
+                <Badge variant="success" className="shrink-0">
+                  Active
+                </Badge>
               </div>
             </div>
           </div>
@@ -77,9 +82,9 @@ export function AccountFeatureSheet({ activeSheet, onClose }: AccountFeatureShee
                   Every trip uses a 4-digit boarding PIN, live GPS sharing, and verified DL/RC/Insurance records.
                 </p>
               </div>
-              <Button asChild variant="destructive" className="w-full gap-2">
+              <Button asChild variant="destructive" className="w-full gap-2 whitespace-normal text-center">
                 <a href="tel:+911204100200">
-                  <PhoneCall className="h-4 w-4" /> Call Noida 24×7 Desk (+91 120 410 0200)
+                  <PhoneCall className="h-4 w-4 shrink-0" /> Call Noida Desk (+91 120 410 0200)
                 </a>
               </Button>
             </div>
@@ -116,9 +121,13 @@ export function AccountFeatureSheet({ activeSheet, onClose }: AccountFeatureShee
               </SheetTitle>
             </SheetHeader>
             <div className="rounded-xl border border-border p-4">
-              <div className="flex items-center justify-between">
-                <span className="text-sm font-semibold">Zero-Surge Commuter Streak</span>
-                <Badge variant="success">Unlocked</Badge>
+              <div className="flex items-center justify-between gap-2">
+                <span className="min-w-0 flex-1 text-sm font-semibold">
+                  Zero-Surge Commuter Streak
+                </span>
+                <Badge variant="success" className="shrink-0">
+                  Unlocked
+                </Badge>
               </div>
               <p className="mt-1 text-xs text-muted-foreground">
                 {formatINR(200)} off on your next Sector 52 ↔ Sector 62 monthly renewal.
@@ -148,12 +157,12 @@ export function AccountFeatureSheet({ activeSheet, onClose }: AccountFeatureShee
               <SheetTitle>Notifications</SheetTitle>
             </SheetHeader>
             <div className="space-y-3 text-sm">
-              <label className="flex items-center justify-between rounded-xl border border-border p-3.5">
-                <span>Driver arrival &amp; boarding PIN alerts</span>
+              <label className="flex items-center justify-between gap-3 rounded-xl border border-border p-3.5">
+                <span className="min-w-0 flex-1">Driver arrival &amp; boarding PIN alerts</span>
                 <Switch checked={notifyPickup} onCheckedChange={setNotifyPickup} />
               </label>
-              <label className="flex items-center justify-between rounded-xl border border-border p-3.5">
-                <span>Monthly pass renewal reminders</span>
+              <label className="flex items-center justify-between gap-3 rounded-xl border border-border p-3.5">
+                <span className="min-w-0 flex-1">Monthly pass renewal reminders</span>
                 <Switch checked={notifyRenewal} onCheckedChange={setNotifyRenewal} />
               </label>
             </div>

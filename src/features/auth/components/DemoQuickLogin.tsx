@@ -1,23 +1,31 @@
 import { Zap } from 'lucide-react';
-import { Button } from '@/components/ui/button';
 import { DEMO_PRESETS } from '@/services/mock/mockDb';
 import { useAuthActions } from '../hooks/useAuthActions';
+
+const SHORT_LABELS: Record<string, string> = {
+  customer: 'Commuter',
+  company: 'Company',
+  driver: 'Driver',
+  admin: 'Admin',
+};
 
 export function DemoQuickLogin() {
   const { verifyOtpMutation } = useAuthActions();
 
   return (
-    <div className="rounded-xl border border-dashed border-primary/30 bg-primary/5 p-3.5">
-      <div className="mb-2.5 flex items-center gap-1.5 text-xs font-semibold text-primary">
-        <Zap className="h-3.5 w-3.5" aria-hidden="true" />
-        Noida Pilot Quick Demo Login (OTP: 123456)
+    <div className="rounded-xl border border-dashed border-primary/25 bg-primary/5 px-3 py-2">
+      <div className="mb-1.5 flex items-center justify-between text-[11px] font-semibold text-primary">
+        <span className="inline-flex items-center gap-1">
+          <Zap className="h-3 w-3" aria-hidden="true" />
+          Quick Demo (Temp)
+        </span>
+        <span className="font-normal text-muted-foreground">OTP: 123456</span>
       </div>
-      <div className="grid grid-cols-2 gap-2">
+      <div className="grid grid-cols-4 gap-1.5">
         {DEMO_PRESETS.map((preset) => (
-          <Button
+          <button
             key={preset.role}
-            variant="outline"
-            size="sm"
+            type="button"
             disabled={verifyOtpMutation.isPending}
             onClick={() =>
               verifyOtpMutation.mutate({
@@ -26,10 +34,10 @@ export function DemoQuickLogin() {
                 role: preset.role,
               })
             }
-            className="justify-start text-xs"
+            className="min-h-[32px] truncate rounded-lg border border-border bg-card px-1.5 text-[11px] font-medium text-foreground transition-colors hover:border-primary/50 hover:text-primary disabled:opacity-50"
           >
-            {preset.label}
-          </Button>
+            {SHORT_LABELS[preset.role] ?? preset.label}
+          </button>
         ))}
       </div>
     </div>

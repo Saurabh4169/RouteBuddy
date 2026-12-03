@@ -5,7 +5,6 @@ import { useForm } from 'react-hook-form';
 import { Link } from 'react-router-dom';
 import { Stepper } from '@/components/shared/Stepper';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { NOIDA_ZONES } from '@/lib/constants';
@@ -88,21 +87,21 @@ export function AuthSignupPage() {
   };
 
   return (
-    <Card className="w-full border-border/80 shadow-elevated">
-      <CardHeader className="space-y-3">
+    <div className="w-full space-y-4">
+      <div className="space-y-3">
         <Stepper steps={SIGNUP_STEPS} currentStepIndex={step} />
         <div>
-          <CardTitle className="text-xl">Join RouteBuddy Noida</CardTitle>
-          <CardDescription>
+          <h1 className="text-lg font-bold text-foreground">Create RouteBuddy account</h1>
+          <p className="text-xs text-muted-foreground">
             {step === 0 && 'Choose how you will use RouteBuddy.'}
             {step === 1 && 'Enter your mobile number for instant OTP verification.'}
             {step === 2 && `Enter the 6-digit code sent to ${formatPhoneIN(phone)}.`}
             {step === 3 && 'Just a few quick details to set up your portal.'}
-          </CardDescription>
+          </p>
         </div>
-      </CardHeader>
+      </div>
 
-      <CardContent className="space-y-4">
+      <div className="space-y-4">
         {step === 0 ? (
           <>
             <RoleSelectorCards value={role} onChange={setRole} />
@@ -234,7 +233,7 @@ export function AuthSignupPage() {
             Sign in
           </Link>
         </p>
-      </CardContent>
-    </Card>
+      </div>
+    </div>
   );
 }

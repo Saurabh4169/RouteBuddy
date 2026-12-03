@@ -92,9 +92,9 @@ export function TripTrackingPage() {
                 </p>
               </div>
               <div className="flex gap-2">
-                <Button asChild variant="outline" className="flex-1 gap-1.5">
-                  <a href={`tel:+91${trip.driverPhone}`}>
-                    <PhoneCall className="h-4 w-4" /> Call {formatPhoneIN(trip.driverPhone)}
+                <Button asChild variant="outline" className="min-w-0 flex-1 gap-1.5">
+                  <a href={`tel:+91${trip.driverPhone}`} className="truncate">
+                    <PhoneCall className="h-4 w-4 shrink-0" /> Call {formatPhoneIN(trip.driverPhone)}
                   </a>
                 </Button>
               </div>

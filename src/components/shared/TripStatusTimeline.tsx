@@ -40,16 +40,18 @@ export function TripStatusTimeline({ timeline, currentStage }: TripStatusTimelin
               )}
             </span>
 
-            <div className="flex flex-1 flex-wrap items-baseline justify-between gap-2 pb-1">
+            <div className="flex min-w-0 flex-1 items-baseline justify-between gap-3 pb-1">
               <p
                 className={cn(
-                  'text-sm',
+                  'min-w-0 flex-1 text-sm',
                   item.completed || isActive ? 'font-semibold text-foreground' : 'text-muted-foreground',
                 )}
               >
                 {item.label}
               </p>
-              <span className="text-xs font-medium text-muted-foreground">{item.timeLabel}</span>
+              <span className="shrink-0 whitespace-nowrap text-right text-xs font-medium text-muted-foreground">
+                {item.timeLabel}
+              </span>
             </div>
           </li>
         );

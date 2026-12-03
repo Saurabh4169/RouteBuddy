@@ -116,20 +116,20 @@ export function CustomerProfilePage() {
 
           <Link
             to="/app/history"
-            className="flex min-h-[54px] items-center justify-between px-4 py-3 text-sm transition-colors hover:bg-muted/40"
+            className="flex min-h-[54px] items-center justify-between gap-3 px-4 py-3 text-sm transition-colors hover:bg-muted/40"
           >
-            <span className="flex items-center gap-3.5">
-              <History className="h-5 w-5 text-muted-foreground" />
-              <span>
+            <span className="flex min-w-0 flex-1 items-center gap-3.5">
+              <History className="h-5 w-5 shrink-0 text-muted-foreground" />
+              <span className="min-w-0 flex-1">
                 <span className="block font-medium text-foreground">Past Rides</span>
                 {latestRide ? (
-                  <span className="block text-[11px] text-muted-foreground">
+                  <span className="block truncate text-[11px] text-muted-foreground">
                     Last: {formatDateIN(latestRide.date)} • {formatINR(latestRide.fareInr)}
                   </span>
                 ) : null}
               </span>
             </span>
-            <ChevronRight className="h-4 w-4 text-muted-foreground" />
+            <ChevronRight className="h-4 w-4 shrink-0 text-muted-foreground" />
           </Link>
 
           <button
@@ -185,18 +185,18 @@ export function CustomerProfilePage() {
           <button
             type="button"
             onClick={() => setActiveSheet('credits')}
-            className="flex min-h-[54px] w-full items-center justify-between px-4 py-3 text-left text-sm transition-colors hover:bg-muted/40"
+            className="flex min-h-[54px] w-full items-center justify-between gap-3 px-4 py-3 text-left text-sm transition-colors hover:bg-muted/40"
           >
-            <span className="flex items-center gap-3.5">
-              <Coins className="h-5 w-5 text-muted-foreground" />
-              <span>
+            <span className="flex min-w-0 flex-1 items-center gap-3.5">
+              <Coins className="h-5 w-5 shrink-0 text-muted-foreground" />
+              <span className="min-w-0 flex-1">
                 <span className="block font-medium text-foreground">RouteBuddy Credits</span>
-                <span className="block text-[11px] text-muted-foreground">
+                <span className="block truncate text-[11px] text-muted-foreground">
                   {formatINR(150)} available
                 </span>
               </span>
             </span>
-            <ChevronRight className="h-4 w-4 text-muted-foreground" />
+            <ChevronRight className="h-4 w-4 shrink-0 text-muted-foreground" />
           </button>
 
           <button

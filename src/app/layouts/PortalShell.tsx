@@ -87,46 +87,55 @@ export function PortalShell({
       {/* Scrollable Mobile Viewport */}
       <main
         className={cn(
-          'min-h-0 flex-1 overflow-y-auto no-scrollbar',
-          isImmersiveHome ? 'p-0' : 'px-4 py-4',
+          'min-h-0 flex-1 overflow-x-hidden overflow-y-auto no-scrollbar pb-[calc(7rem+env(safe-area-inset-bottom))]',
+          isImmersiveHome ? 'pt-0 px-0' : 'px-4 pt-6',
         )}
       >
         <Outlet />
       </main>
 
-      {/* Native Mobile Bottom Navigation Bar */}
-      <nav
-        aria-label="Bottom navigation"
-        className="sticky bottom-0 z-30 grid shrink-0 border-t border-border/80 bg-card/95 px-1 pb-[max(0.25rem,env(safe-area-inset-bottom))] pt-1 backdrop-blur-md"
-        style={{ gridTemplateColumns: `repeat(${bottomTabs.length}, minmax(0, 1fr))` }}
-      >
-        {bottomTabs.map((item) => {
-          const Icon = item.icon;
-          return (
-            <NavLink
-              key={item.to}
-              to={item.to}
-              end={item.end}
-              className={({ isActive }) =>
-                cn(
-                  'tap-target flex flex-col items-center justify-center gap-0.5 rounded-xl py-1 text-[10px] font-medium transition-colors',
-                  isActive ? 'text-primary' : 'text-muted-foreground hover:text-foreground',
-                )
-              }
-            >
-              {({ isActive }) => (
-                <>
-                  <Icon
-                    className={cn('h-5 w-5 transition-transform', isActive && 'scale-105 stroke-[2.3]')}
-                    aria-hidden="true"
-                  />
-                  <span className="max-w-[64px] truncate">{item.label}</span>
-                </>
-              )}
-            </NavLink>
-          );
-        })}
-      </nav>
+      {/* Floating Pill Mobile Bottom Navigation Bar */}
+      <div className="pointer-events-none absolute inset-x-0 bottom-[max(0.65rem,env(safe-area-inset-bottom))] z-30 flex justify-center px-3.5">
+        <nav
+          aria-label="Bottom navigation"
+          className="pointer-events-auto grid w-full rounded-full border border-border/60 bg-[#FAF8F5]/95 px-2 py-1.5 shadow-[0_10px_30px_-6px_rgba(15,23,42,0.18)] backdrop-blur-lg dark:bg-card/95"
+          style={{ gridTemplateColumns: `repeat(${bottomTabs.length}, minmax(0, 1fr))` }}
+        >
+          {bottomTabs.map((item) => {
+            const Icon = item.icon;
+            return (
+              <NavLink
+                key={item.to}
+                to={item.to}
+                end={item.end}
+                className={({ isActive }) =>
+                  cn(
+                    'tap-target flex flex-col items-center justify-center gap-0.5 rounded-full py-1 text-[10px] transition-all duration-150',
+                    isActive
+                      ? 'font-semibold text-primary'
+                      : 'font-medium text-muted-foreground hover:text-foreground',
+                  )
+                }
+              >
+                {({ isActive }) => (
+                  <>
+                    <Icon
+                      className={cn(
+                        'h-5 w-5 transition-transform duration-150',
+                        isActive
+                          ? 'scale-105 fill-primary/20 stroke-[2.25]'
+                          : 'stroke-[1.75]',
+                      )}
+                      aria-hidden="true"
+                    />
+                    <span className="max-w-[64px] truncate">{item.label}</span>
+                  </>
+                )}
+              </NavLink>
+            );
+          })}
+        </nav>
+      </div>
 
       {/* Slide-over App Drawer Sheet */}
       <Sheet open={menuOpen} onOpenChange={setMenuOpen}>

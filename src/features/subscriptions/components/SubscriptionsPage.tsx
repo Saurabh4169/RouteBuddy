@@ -57,7 +57,7 @@ export function SubscriptionsPage() {
             return (
               <Card key={sub.id}>
                 <CardHeader className="flex flex-row items-start justify-between gap-3 space-y-0">
-                  <div>
+                  <div className="min-w-0 flex-1">
                     <div className="flex flex-wrap items-center gap-2">
                       <CardTitle>{sub.routeTitle}</CardTitle>
                       <StatusBadge status={sub.status} />
@@ -67,7 +67,7 @@ export function SubscriptionsPage() {
                       {sub.vehiclePlate})
                     </p>
                   </div>
-                  <p className="text-lg font-bold text-primary">
+                  <p className="shrink-0 whitespace-nowrap text-right text-lg font-bold text-primary">
                     {formatINR(sub.monthlyFeeInr)}
                     <span className="text-xs font-normal text-muted-foreground">/mo</span>
                   </p>
@@ -84,13 +84,18 @@ export function SubscriptionsPage() {
                     <Progress value={progressPct} />
                   </div>
 
-                  <div className="flex flex-col justify-between gap-3 rounded-xl bg-muted/50 p-3.5 sm:flex-row sm:items-center">
-                    <div className="flex items-center gap-2 text-xs text-muted-foreground">
-                      <CalendarClock className="h-4 w-4 text-primary" />
-                      Next renewal: <strong className="text-foreground">{formatDateIN(sub.nextBillingDate)}</strong>
+                  <div className="flex flex-col gap-3 rounded-xl bg-muted/50 p-3.5">
+                    <div className="flex items-center justify-between gap-2 text-xs text-muted-foreground">
+                      <span className="inline-flex items-center gap-2">
+                        <CalendarClock className="h-4 w-4 shrink-0 text-primary" />
+                        <span>Next renewal</span>
+                      </span>
+                      <strong className="whitespace-nowrap text-foreground">
+                        {formatDateIN(sub.nextBillingDate)}
+                      </strong>
                     </div>
 
-                    <div className="flex flex-wrap items-center gap-4">
+                    <div className="flex items-center justify-between gap-3">
                       <label className="flex items-center gap-2 text-xs font-medium">
                         <span>Auto-renew</span>
                         <Switch
@@ -104,6 +109,7 @@ export function SubscriptionsPage() {
                       <Button
                         variant="outline"
                         size="sm"
+                        className="shrink-0"
                         onClick={() =>
                           togglePause.mutate({ id: sub.id, pause: sub.status !== 'paused' })
                         }

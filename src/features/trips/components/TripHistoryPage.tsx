@@ -24,15 +24,12 @@ export function TripHistoryPage() {
       cell: (row) => <span className="font-medium">{formatDateIN(row.date)}</span>,
     },
     {
-      key: 'route',
-      header: 'Corridor',
+      key: 'driver',
+      header: 'Driver & Vehicle',
       cell: (row) => (
-        <div>
-          <p className="font-medium text-foreground">{row.routeTitle}</p>
-          <p className="text-xs text-muted-foreground">
-            {row.driverName} • {row.vehiclePlate}
-          </p>
-        </div>
+        <span className="text-xs text-muted-foreground">
+          {row.driverName} • {row.vehiclePlate}
+        </span>
       ),
     },
     {
@@ -71,7 +68,7 @@ export function TripHistoryPage() {
         title="Past Rides"
         description="Completed Noida commute trips, fares, and driver ratings."
         action={
-          <div className="flex gap-1.5">
+          <div className="flex flex-wrap gap-1.5">
             {(['all', 'completed', 'cancelled'] as const).map((st) => (
               <Button
                 key={st}

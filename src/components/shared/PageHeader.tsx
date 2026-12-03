@@ -11,20 +11,15 @@ interface PageHeaderProps {
 
 export function PageHeader({ title, description, action, badge, className }: PageHeaderProps) {
   return (
-    <div
-      className={cn(
-        'flex flex-col gap-3 border-b border-border/70 pb-4 sm:flex-row sm:items-center sm:justify-between',
-        className,
-      )}
-    >
-      <div className="space-y-1">
-        <div className="flex flex-wrap items-center gap-2.5">
-          <h1 className="text-xl font-bold tracking-tight text-foreground sm:text-2xl">{title}</h1>
+    <div className={cn('space-y-1.5 border-b border-border/70 pb-4', className)}>
+      <div className="flex flex-wrap items-center justify-between gap-2.5">
+        <div className="flex min-w-0 flex-1 flex-wrap items-center gap-2">
+          <h1 className="text-lg font-bold leading-snug tracking-tight text-foreground">{title}</h1>
           {badge}
         </div>
-        {description ? <p className="text-sm text-muted-foreground">{description}</p> : null}
+        {action ? <div className="flex shrink-0 items-center gap-2">{action}</div> : null}
       </div>
-      {action ? <div className="flex shrink-0 items-center gap-2">{action}</div> : null}
+      {description ? <p className="text-sm text-muted-foreground">{description}</p> : null}
     </div>
   );
 }

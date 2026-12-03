@@ -276,9 +276,9 @@ export function CustomerHomePage() {
       <Sheet open={routesSheetOpen} onOpenChange={setRoutesSheetOpen}>
         <SheetContent
           side="bottom"
-          className="mx-auto max-h-[82vh] max-w-[393px] rounded-t-3xl pb-8"
+          className="rounded-t-3xl pb-[max(1.5rem,env(safe-area-inset-bottom))]"
         >
-          <SheetHeader className="pr-8">
+          <SheetHeader>
             <div className="flex items-center justify-between">
               <SheetTitle>Noida Routes ({filteredRoutes.length})</SheetTitle>
               {(pickupZoneId !== 'all' ||
@@ -320,7 +320,10 @@ export function CustomerHomePage() {
 
       {/* Pickup / Current Location Sheet */}
       <Sheet open={locationSheetOpen} onOpenChange={setLocationSheetOpen}>
-        <SheetContent side="bottom" className="mx-auto max-w-[393px] rounded-t-3xl pb-8">
+        <SheetContent
+          side="bottom"
+          className="rounded-t-3xl pb-[max(1.5rem,env(safe-area-inset-bottom))]"
+        >
           <div className="space-y-4">
             <SheetHeader>
               <SheetTitle>Set Pickup Location</SheetTitle>
@@ -379,7 +382,10 @@ export function CustomerHomePage() {
 
       {/* Corporate Transport Info Sheet */}
       <Sheet open={corporateSheetOpen} onOpenChange={setCorporateSheetOpen}>
-        <SheetContent side="bottom" className="mx-auto max-w-[393px] rounded-t-3xl pb-8">
+        <SheetContent
+          side="bottom"
+          className="rounded-t-3xl pb-[max(1.5rem,env(safe-area-inset-bottom))]"
+        >
           <div className="space-y-4">
             <SheetHeader>
               <SheetTitle>Company Employee Transport</SheetTitle>
