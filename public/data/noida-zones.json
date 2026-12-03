@@ -1,0 +1,14 @@
+{
+  "city": "Noida",
+  "pilotCorridor": "Sector 52 Metro to Sector 62 Electronic City",
+  "zones": [
+    { "id": "sec-52", "name": "Sector 52 Metro", "cluster": "Central Noida", "landmark": "Blue Line Gate 2" },
+    { "id": "sec-62", "name": "Sector 62 Electronic City", "cluster": "IT Corridor", "landmark": "Stellar IT Park" },
+    { "id": "sec-63", "name": "Sector 63 IT Hub", "cluster": "IT Corridor", "landmark": "A-Block Metro Gate" },
+    { "id": "sec-18", "name": "Sector 18 Market", "cluster": "West Noida", "landmark": "DLP Mall Dropbay" },
+    { "id": "sec-76", "name": "Sector 76 Amrapali", "cluster": "Central Noida", "landmark": "Silicon City Gate" },
+    { "id": "sec-126", "name": "Sector 126 Expressway", "cluster": "Expressway", "landmark": "HCL / Amity Gate" },
+    { "id": "sec-137", "name": "Sector 137 Metro", "cluster": "Expressway", "landmark": "Advant Navis Park" },
+    { "id": "botanical", "name": "Botanical Garden", "cluster": "Transit Hub", "landmark": "Magenta Interchange" }
+  ]
+}

@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>RouteBuddy — Offline</title>
+    <style>
+      body { font-family: Inter, system-ui, sans-serif; margin: 0; padding: 2rem; background: #f8fafc; color: #0f172a; display: grid; place-items: center; min-height: 100vh; }
+      .card { max-width: 380px; background: #fff; border: 1px solid #e2e8f0; border-radius: 16px; padding: 1.5rem; text-align: center; box-shadow: 0 4px 16px rgba(15,23,42,.06); }
+      h1 { font-size: 1.25rem; margin: 0 0 .5rem; }
+      p { color: #475569; font-size: .9375rem; line-height: 1.5; margin: 0 0 1.25rem; }
+      button { background: #0f4c5c; color: #fff; border: 0; border-radius: 10px; padding: .75rem 1.25rem; font-weight: 600; cursor: pointer; }
+    </style>
+  </head>
+  <body>
+    <div class="card">
+      <h1>You are offline</h1>
+      <p>RouteBuddy cannot reach the network right now. Your cached Noida pickup zones and passes will sync once you reconnect.</p>
+      <button onclick="location.reload()">Try again</button>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,112 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 40 14% 97%;
+    --foreground: 160 28% 10%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 160 28% 10%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 160 28% 10%;
+
+    /* RouteBuddy Deep Forest Emerald Accent (matching mobile app theme) */
+    --primary: 155 56% 22%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 150 14% 93%;
+    --secondary-foreground: 160 28% 12%;
+
+    --muted: 40 12% 93%;
+    --muted-foreground: 160 10% 44%;
+
+    --accent: 154 34% 92%;
+    --accent-foreground: 155 56% 20%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+
+    --success: 152 62% 34%;
+    --success-foreground: 0 0% 100%;
+
+    --warning: 38 92% 45%;
+    --warning-foreground: 0 0% 100%;
+
+    --border: 150 12% 89%;
+    --input: 150 12% 85%;
+    --ring: 155 56% 26%;
+
+    --radius: 1rem;
+  }
+
+  .dark {
+    --background: 162 24% 7%;
+    --foreground: 150 20% 96%;
+
+    --card: 162 22% 11%;
+    --card-foreground: 150 20% 96%;
+
+    --popover: 162 22% 11%;
+    --popover-foreground: 150 20% 96%;
+
+    --primary: 154 52% 44%;
+    --primary-foreground: 162 30% 7%;
+
+    --secondary: 162 18% 17%;
+    --secondary-foreground: 150 20% 96%;
+
+    --muted: 162 18% 15%;
+    --muted-foreground: 155 14% 64%;
+
+    --accent: 160 30% 18%;
+    --accent-foreground: 154 60% 82%;
+
+    --destructive: 0 68% 55%;
+    --destructive-foreground: 0 0% 100%;
+
+    --success: 152 56% 44%;
+    --success-foreground: 162 30% 7%;
+
+    --warning: 38 90% 54%;
+    --warning-foreground: 162 30% 7%;
+
+    --border: 162 16% 20%;
+    --input: 162 16% 22%;
+    --ring: 154 52% 48%;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, sans-serif;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased selection:bg-primary/15 selection:text-primary;
+  }
+
+  :focus-visible {
+    @apply outline-none ring-2 ring-ring ring-offset-2 ring-offset-background;
+  }
+}
+
+@layer utilities {
+  .tap-target {
+    @apply min-h-[44px] min-w-[44px];
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
