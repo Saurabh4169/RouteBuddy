@@ -8,7 +8,7 @@ import type {
 } from '@/features/auth/types';
 import type { RoutePlanDetail, RoutePlanSummary, RouteSearchFilters } from '@/features/routes/types';
 import type { BookingListQuery, BookingSummary, CreateBookingInput } from '@/features/booking/types';
-import type { CustomerSubscription } from '@/features/subscriptions/types';
+import type { CustomerSubscription, PurchasePassInput } from '@/features/subscriptions/types';
 import type { ActiveTripDetail, TripHistoryItem, TripHistoryQuery } from '@/features/trips/types';
 import type {
   CompanyDashboardOverview,
@@ -54,6 +54,7 @@ export interface ServiceAdapters {
   };
   subscriptions: {
     listSubscriptions: () => Promise<CustomerSubscription[]>;
+    purchasePass: (input: PurchasePassInput) => Promise<CustomerSubscription>;
     toggleAutoRenew: (subscriptionId: string, autoRenew: boolean) => Promise<CustomerSubscription>;
     togglePause: (subscriptionId: string, pause: boolean) => Promise<CustomerSubscription>;
   };

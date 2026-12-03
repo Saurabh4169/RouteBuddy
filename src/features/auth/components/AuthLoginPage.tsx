@@ -1,39 +1,25 @@
 import { zodResolver } from '@hookform/resolvers/zod';
-import { ChevronDown, ChevronUp } from 'lucide-react';
 import { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { Link } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { formatPhoneIN } from '@/lib/formatters';
 import { useAuthActions } from '../hooks/useAuthActions';
-import {
-  emailLoginSchema,
-  phoneAuthSchema,
-  type EmailLoginForm,
-  type PhoneAuthForm,
-} from '../schemas/authSchemas';
+import { phoneAuthSchema, type PhoneAuthForm } from '../schemas/authSchemas';
 import { DemoQuickLogin } from './DemoQuickLogin';
 import { OtpCountdownButton } from './OtpCountdownButton';
 import { OtpSixBoxInput } from './OtpSixBoxInput';
 
 export function AuthLoginPage() {
-  const { requestOtpMutation, verifyOtpMutation, emailLoginMutation, googleLoginMutation } =
-    useAuthActions();
+  const { requestOtpMutation, verifyOtpMutation } = useAuthActions();
   const [otpPhone, setOtpPhone] = useState<string | null>(null);
   const [otpCode, setOtpCode] = useState('');
   const [otpError, setOtpError] = useState('');
-  const [showOtherOptions, setShowOtherOptions] = useState(false);
 
   const phoneForm = useForm<PhoneAuthForm>({
     resolver: zodResolver(phoneAuthSchema),
     defaultValues: { phone: '' },
-  });
-
-  const emailForm = useForm<EmailLoginForm>({
-    resolver: zodResolver(emailLoginSchema),
-    defaultValues: { email: '', password: '' },
   });
 
   const phoneValue = phoneForm.watch('phone');
@@ -150,63 +136,12 @@ export function AuthLoginPage() {
           ) : null}
         </form>
 
-        <div className="flex items-center justify-between text-xs">
-          <span className="text-muted-foreground">
-            New here?{' '}
-            <Link to="/auth/signup" className="font-semibold text-primary hover:underline">
-              Create account (Sign up)
-            </Link>
-          </span>
-          <button
-            type="button"
-            onClick={() => setShowOtherOptions((v) => !v)}
-            className="inline-flex items-center gap-1 font-medium text-muted-foreground hover:text-foreground"
-          >
-            Email / Google
-            {showOtherOptions ? (
-              <ChevronUp className="h-3.5 w-3.5" />
-            ) : (
-              <ChevronDown className="h-3.5 w-3.5" />
-            )}
-          </button>
-        </div>
-
-        {showOtherOptions ? (
-          <div className="space-y-3 rounded-2xl border border-border/80 bg-muted/30 p-3.5">
-            <form
-              onSubmit={emailForm.handleSubmit((data) => emailLoginMutation.mutate(data))}
-              className="space-y-2.5"
-            >
-              <Input
-                type="email"
-                placeholder="Work email (ananya.sharma@noida-tech.in)"
-                {...emailForm.register('email')}
-              />
-              <Input type="password" placeholder="Password" {...emailForm.register('password')} />
-              <div className="flex items-center justify-between gap-2">
-                <Link
-                  to="/auth/forgot-password"
-                  className="text-[11px] font-medium text-primary hover:underline"
-                >
-                  Forgot password?
-                </Link>
-                <Button type="submit" size="sm" disabled={emailLoginMutation.isPending}>
-                  {emailLoginMutation.isPending ? 'Signing in...' : 'Email Sign In'}
-                </Button>
-              </div>
-            </form>
-            <Button
-              type="button"
-              variant="outline"
-              size="sm"
-              className="w-full"
-              disabled={googleLoginMutation.isPending}
-              onClick={() => googleLoginMutation.mutate('customer')}
-            >
-              Continue with Google
-            </Button>
-          </div>
-        ) : null}
+        <p className="text-xs text-muted-foreground">
+          New to RouteBuddy?{' '}
+          <Link to="/auth/signup" className="font-semibold text-primary hover:underline">
+            Sign up
+          </Link>
+        </p>
 
         {/* Compact temporary quick demo login */}
         <DemoQuickLogin />

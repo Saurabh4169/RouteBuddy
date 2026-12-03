@@ -25,6 +25,7 @@ import { cn } from '@/lib/utils';
 import type { RideMode, ServiceType } from '@/types/global';
 import { useInfiniteRoutes } from '../hooks/useRoutes';
 import { CorridorShowcaseCard } from './CorridorShowcaseCard';
+import { HomeBrandFooter } from './HomeBrandFooter';
 import { HomeQuickServices, type HomeServiceTile } from './HomeQuickServices';
 
 type HeroModeTab = 'office' | 'driver' | 'school';
@@ -129,23 +130,24 @@ export function CustomerHomePage() {
 
   return (
     <div className="flex flex-col bg-background">
-      {/* Immersive AI-Generated Photo Hero */}
-      <section className="relative overflow-hidden bg-[#0E2019] px-4 pb-11 pt-3.5 text-white">
+      {/* Clear Photo Hero */}
+      <section className="relative overflow-hidden bg-zinc-900 px-4 pb-11 pt-3.5 text-white">
         <img
           src="/images/hero-noida.jpg"
-          alt="Noida commute corridor at dawn"
+          alt="Noida commute corridor"
           className="absolute inset-0 h-full w-full object-cover object-center"
         />
         <div
-          className="absolute inset-0 bg-gradient-to-b from-[#091611]/75 via-[#0E221A]/55 to-[#091611]/90"
+          className="absolute inset-0 bg-gradient-to-b from-black/35 via-black/15 to-black/40"
           aria-hidden="true"
         />
 
         <div className="relative z-10 space-y-4">
           <div className="flex items-center justify-between">
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-2 drop-shadow-[0_1px_8px_rgba(0,0,0,0.8)]">
               <Navigation className="h-5 w-5 text-emerald-300" aria-hidden="true" />
-              <span className="text-base font-bold tracking-tight">RouteBuddy</span>
+              <span className="text-base font-bold tracking-tight text-white">Route</span>
+              <span className="-ml-2 text-base font-bold tracking-tight text-yellow-300">Buddy</span>
             </div>
             <button
               type="button"
@@ -160,13 +162,18 @@ export function CustomerHomePage() {
           </div>
 
           <div className="space-y-1.5">
-            <h1 className="font-display text-[32px] font-bold leading-[1.08] tracking-tight text-white drop-shadow-sm">
-              Commute beyond
+            <h1 className="font-display text-[32px] font-bold leading-[1.08] tracking-tight [text-shadow:0_2px_12px_rgba(0,0,0,0.88)]">
+              <span className="text-white">Commute </span>
+              <span className="text-yellow-300">beyond</span>
               <br />
-              the traffic.
+              <span className="text-white">the </span>
+              <span className="text-emerald-300">traffic.</span>
             </h1>
-            <p className="max-w-[260px] text-xs leading-snug text-white/85">
-              Daily vans &amp; verified seats across Noida corridors.
+            <p className="max-w-[265px] text-xs font-semibold leading-snug [text-shadow:0_2px_10px_rgba(0,0,0,0.95)]">
+              <span className="text-yellow-300">Daily vans</span>{' '}
+              <span className="text-white">&amp; </span>
+              <span className="text-emerald-300">verified seats</span>{' '}
+              <span className="text-white">across Noida corridors.</span>
             </p>
           </div>
 
@@ -192,14 +199,14 @@ export function CustomerHomePage() {
               onClick={() => void handleUseCurrentLocation()}
               aria-label="Use current GPS location"
               title="Use current location"
-              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-[#19533D] transition-colors hover:bg-emerald-50 disabled:opacity-50"
+              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-primary transition-colors hover:bg-emerald-50 disabled:opacity-50"
             >
               <LocateFixed className={cn('h-4 w-4', locating && 'animate-pulse')} />
             </button>
             <button
               type="submit"
               aria-label="Search routes"
-              className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#19533D] text-white transition-transform active:scale-95"
+              className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-primary text-primary-foreground transition-transform active:scale-95"
             >
               <ArrowRight className="h-4 w-4" />
             </button>
@@ -208,7 +215,7 @@ export function CustomerHomePage() {
       </section>
 
       {/* Rounded Overlapping Sheet */}
-      <div className="relative z-20 -mt-6 space-y-5 rounded-t-[28px] bg-background px-4 pb-6 pt-4">
+      <div className="relative z-20 -mt-6 space-y-5 rounded-t-[28px] bg-background px-4 pb-0 pt-4">
         {/* Mode Switcher Bar (Office | Driver | School) */}
         <div className="grid grid-cols-3 border-b border-border/70">
           {[
@@ -246,30 +253,32 @@ export function CustomerHomePage() {
           onSelectRecentDestination={handleRecentDestination}
         />
 
-        {/* Popular Corridors Horizontal Carousel (AI-generated photographic cards) */}
-        {popularRoutes.length > 0 ? (
-          <section aria-label="Popular Noida corridors" className="space-y-3">
-            <div className="flex items-center justify-between">
-              <h2 className="text-[15px] font-bold text-foreground">Popular corridors</h2>
-              <button
-                type="button"
-                onClick={() => {
-                  resetFilters();
-                  setRoutesSheetOpen(true);
-                }}
-                className="text-xs font-medium text-muted-foreground hover:text-primary"
-              >
-                View all
-              </button>
-            </div>
+        {/* Popular Corridors + #goRouteBuddy Watermark Footer */}
+        <HomeBrandFooter>
+          {popularRoutes.length > 0 ? (
+            <section aria-label="Popular Noida corridors" className="space-y-3">
+              <div className="flex items-center justify-between">
+                <h2 className="text-[15px] font-bold text-foreground">Popular corridors</h2>
+                <button
+                  type="button"
+                  onClick={() => {
+                    resetFilters();
+                    setRoutesSheetOpen(true);
+                  }}
+                  className="text-xs font-medium text-muted-foreground hover:text-primary"
+                >
+                  View all
+                </button>
+              </div>
 
-            <div className="flex snap-x snap-mandatory gap-3 overflow-x-auto pb-1 no-scrollbar">
-              {popularRoutes.map((route, idx) => (
-                <CorridorShowcaseCard key={route.id} route={route} index={idx} />
-              ))}
-            </div>
-          </section>
-        ) : null}
+              <div className="flex snap-x snap-mandatory gap-3 overflow-x-auto pb-1 no-scrollbar">
+                {popularRoutes.map((route, idx) => (
+                  <CorridorShowcaseCard key={route.id} route={route} index={idx} />
+                ))}
+              </div>
+            </section>
+          ) : null}
+        </HomeBrandFooter>
       </div>
 
       {/* Matched Noida Routes Sheet (opened on search, tile tap, or View all) */}

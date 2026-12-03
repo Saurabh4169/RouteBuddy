@@ -87,8 +87,10 @@ export function PortalShell({
       {/* Scrollable Mobile Viewport */}
       <main
         className={cn(
-          'min-h-0 flex-1 overflow-x-hidden overflow-y-auto no-scrollbar pb-[calc(7rem+env(safe-area-inset-bottom))]',
-          isImmersiveHome ? 'pt-0 px-0' : 'px-4 pt-6',
+          'min-h-0 flex-1 overflow-x-hidden overflow-y-auto no-scrollbar',
+          isImmersiveHome
+            ? 'p-0'
+            : 'px-4 pb-[calc(7rem+env(safe-area-inset-bottom))] pt-6',
         )}
       >
         <Outlet />
@@ -98,7 +100,7 @@ export function PortalShell({
       <div className="pointer-events-none absolute inset-x-0 bottom-[max(0.65rem,env(safe-area-inset-bottom))] z-30 flex justify-center px-3.5">
         <nav
           aria-label="Bottom navigation"
-          className="pointer-events-auto grid w-full rounded-full border border-border/60 bg-[#FAF8F5]/95 px-2 py-1.5 shadow-[0_10px_30px_-6px_rgba(15,23,42,0.18)] backdrop-blur-lg dark:bg-card/95"
+          className="pointer-events-auto grid w-full rounded-full border border-border/70 bg-white/95 px-2 py-1.5 shadow-[0_10px_30px_-6px_rgba(15,23,42,0.14)] backdrop-blur-lg dark:bg-card/95"
           style={{ gridTemplateColumns: `repeat(${bottomTabs.length}, minmax(0, 1fr))` }}
         >
           {bottomTabs.map((item) => {

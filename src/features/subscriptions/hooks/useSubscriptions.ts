@@ -1,12 +1,28 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { toast } from 'sonner';
 import { subscriptionService } from '../services/subscriptionService';
-import type { CustomerSubscription } from '../types';
+import type { CustomerSubscription, PurchasePassInput } from '../types';
 
 export function useSubscriptions() {
   return useQuery({
     queryKey: ['subscriptions', 'list'],
     queryFn: subscriptionService.listSubscriptions,
+  });
+}
+
+export function usePurchasePass() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (input: PurchasePassInput) => subscriptionService.purchasePass(input),
+    onSuccess: (created) => {
+      qc.setQueryData<CustomerSubscription[]>(['subscriptions', 'list'], (old) =>
+        old ? [created, ...old] : [created],
+      );
+      toast.success(`${created.passName ?? 'Commute Pass'} activated on ${created.routeTitle}`);
+    },
+    onError: () => {
+      toast.error('Could not activate commute pass. Please retry.');
+    },
   });
 }
 

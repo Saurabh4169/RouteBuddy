@@ -4,40 +4,40 @@
 
 @layer base {
   :root {
-    --background: 40 14% 97%;
-    --foreground: 160 28% 10%;
+    --background: 0 0% 99%;
+    --foreground: 156 26% 10%;
 
     --card: 0 0% 100%;
-    --card-foreground: 160 28% 10%;
+    --card-foreground: 156 26% 10%;
 
     --popover: 0 0% 100%;
-    --popover-foreground: 160 28% 10%;
+    --popover-foreground: 156 26% 10%;
 
-    /* RouteBuddy Deep Forest Emerald Accent (matching mobile app theme) */
-    --primary: 155 56% 22%;
+    /* RouteBuddy Fresh Green Primary + White Dominant + Yellow Accents */
+    --primary: 152 68% 30%;
     --primary-foreground: 0 0% 100%;
 
-    --secondary: 150 14% 93%;
-    --secondary-foreground: 160 28% 12%;
+    --secondary: 48 96% 90%;
+    --secondary-foreground: 156 28% 14%;
 
-    --muted: 40 12% 93%;
-    --muted-foreground: 160 10% 44%;
+    --muted: 145 14% 96%;
+    --muted-foreground: 155 10% 44%;
 
-    --accent: 154 34% 92%;
-    --accent-foreground: 155 56% 20%;
+    --accent: 148 52% 94%;
+    --accent-foreground: 152 68% 24%;
 
     --destructive: 0 72% 51%;
     --destructive-foreground: 0 0% 100%;
 
-    --success: 152 62% 34%;
+    --success: 152 68% 34%;
     --success-foreground: 0 0% 100%;
 
-    --warning: 38 92% 45%;
-    --warning-foreground: 0 0% 100%;
+    --warning: 45 96% 48%;
+    --warning-foreground: 156 26% 10%;
 
-    --border: 150 12% 89%;
-    --input: 150 12% 85%;
-    --ring: 155 56% 26%;
+    --border: 145 14% 90%;
+    --input: 145 14% 86%;
+    --ring: 152 68% 32%;
 
     --radius: 1rem;
   }

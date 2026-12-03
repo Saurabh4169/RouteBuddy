@@ -103,17 +103,17 @@ export function HomeQuickServices({
                 className="group relative flex flex-col items-center gap-1.5 text-center focus-visible:outline-none"
               >
                 {tile.badge ? (
-                  <span className="absolute -top-1.5 z-10 rounded-full bg-primary px-1.5 py-0.5 text-[9px] font-bold leading-none text-primary-foreground shadow-sm">
+                  <span className="absolute -top-1.5 z-10 rounded-full bg-yellow-400 px-1.5 py-0.5 text-[9px] font-bold leading-none text-zinc-950 shadow-sm">
                     {tile.badge}
                   </span>
                 ) : null}
 
                 <span
                   className={cn(
-                    'flex h-14 w-14 items-center justify-center rounded-full border transition-all duration-150 group-active:scale-95',
+                    'flex h-14 w-14 items-center justify-center rounded-full border bg-white transition-all duration-150 group-active:scale-95',
                     isActive
-                      ? 'border-primary bg-primary/15 text-primary ring-2 ring-primary/25'
-                      : 'border-border/70 bg-muted/70 text-foreground group-hover:border-primary/40 group-hover:bg-accent/60',
+                      ? 'border-primary bg-emerald-50 text-primary ring-2 ring-primary/25'
+                      : 'border-border text-foreground group-hover:border-primary/40 group-hover:bg-emerald-50/50',
                   )}
                 >
                   <Icon className="h-5 w-5" aria-hidden="true" />

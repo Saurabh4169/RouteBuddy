@@ -16,7 +16,7 @@ interface PhoneFrameWrapperProps {
  */
 export function PhoneFrameWrapper({ children }: PhoneFrameWrapperProps) {
   const { pathname } = useLocation();
-  const isDarkHeroRoute = pathname === '/app' || pathname.startsWith('/auth');
+  const isDarkHeroRoute = pathname.startsWith('/auth');
   const [portalContainer, setPortalContainer] = useState<HTMLDivElement | null>(null);
 
   return (

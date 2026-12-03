@@ -1,5 +1,7 @@
 import { DEFAULT_PAGE_SIZE, NOIDA_ZONES, PLATFORM_FEE_RATE } from '@/lib/constants';
 import { sleep } from '@/lib/utils';
+import { PASS_CATALOG_TIERS } from '@/features/subscriptions/data/passCatalog';
+import type { CustomerSubscription } from '@/features/subscriptions/types';
 import type { ServiceAdapters } from '@/services/contracts';
 import { emitMockTripUpdate } from '@/services/realtimeService';
 import type { TripStage } from '@/types/global';
@@ -152,6 +154,46 @@ export const subscriptionsMockAdapter: ServiceAdapters['subscriptions'] = {
   async listSubscriptions() {
     await sleep(220);
     return [...mockState.subscriptions];
+  },
+
+  async purchasePass(input) {
+    await sleep(320);
+    const tier = PASS_CATALOG_TIERS.find((t) => t.id === input.tierId);
+    const route = mockState.routes.find((r) => r.id === input.routeId) ?? mockState.routes[0];
+    if (!tier || !route) throw new Error('Unable to activate pass for selected route.');
+
+    const nextDate = new Date(Date.now() + tier.validityDays * 24 * 60 * 60 * 1000)
+      .toISOString()
+      .slice(0, 10);
+
+    const newSub: CustomerSubscription = {
+      id: `sub-${Math.floor(1100 + Math.random() * 8800)}`,
+      routeId: route.id,
+      routeTitle: route.title,
+      serviceType: route.serviceType,
+      rideMode: 'shared_seat',
+      cadence: tier.cadence,
+      passName: tier.name,
+      durationLabel: tier.durationLabel,
+      perks: tier.features.slice(0, 3),
+      cardTheme: tier.theme,
+      seatLabel: `Seat #${Math.floor(1 + Math.random() * 6)} (Priority)`,
+      pickupZoneName: route.pickupZoneName,
+      dropZoneName: route.dropZoneName,
+      departureTime: route.departureTime,
+      driverName: route.driverName,
+      vehiclePlate: route.vehiclePlate,
+      monthlyFeeInr: tier.priceInr,
+      platformFeeInr: Math.round(tier.priceInr * PLATFORM_FEE_RATE),
+      nextBillingDate: nextDate,
+      ridesRemaining: tier.totalRides,
+      totalRidesInPlan: tier.totalRides,
+      autoRenew: input.autoRenew,
+      status: 'active',
+    };
+
+    mockState.subscriptions.unshift(newSub);
+    return { ...newSub };
   },
 
   async toggleAutoRenew(subscriptionId, autoRenew) {

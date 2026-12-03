@@ -9,49 +9,48 @@ export function AuthLayout() {
 
   return (
     <div className="relative flex min-h-0 flex-1 flex-col overflow-hidden bg-background">
-
-      {/* Top Brand Header (Rapido-inspired layout in RouteBuddy emerald palette) */}
+      {/* Top Brand Header with AI-generated 3D fleet visual & tagline */}
       <div className="relative shrink-0 overflow-hidden bg-[#10231C] px-5 pb-12 pt-4 text-white">
-        <div className="relative z-10 flex items-center justify-between">
-          <div className="flex items-center gap-2">
-            <Navigation className="h-5 w-5 text-emerald-300" aria-hidden="true" />
-            <span className="text-xl font-bold tracking-tight">RouteBuddy</span>
+        <img
+          src="/images/auth-fleet.jpg"
+          alt="RouteBuddy commuter van and car fleet"
+          className="pointer-events-none absolute inset-0 h-full w-full object-cover object-right"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#10231C]/95 via-[#10231C]/70 to-transparent"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-10 bg-gradient-to-t from-[#10231C]/80 to-transparent"
+        />
+
+        <div className="relative z-10 flex items-start justify-between gap-3">
+          <div className="space-y-1">
+            <div className="flex items-center gap-2">
+              <Navigation className="h-5 w-5 text-emerald-300" aria-hidden="true" />
+              <span className="text-xl font-bold tracking-tight">RouteBuddy</span>
+            </div>
+            <p className="max-w-[195px] text-xs font-medium leading-snug text-emerald-100/90">
+              Your daily commute, sorted.
+            </p>
+            <p className="text-[11px] text-emerald-200/70">
+              Verified vans &amp; drivers across Noida
+            </p>
           </div>
 
           <button
             type="button"
             onClick={() => setHelpOpen(true)}
-            className="inline-flex min-h-[34px] items-center gap-1.5 rounded-full bg-white px-3 py-1 text-xs font-semibold text-zinc-900 shadow-sm transition-transform active:scale-95"
+            className="inline-flex min-h-[34px] shrink-0 items-center gap-1.5 rounded-full bg-white px-3 py-1 text-xs font-semibold text-zinc-900 shadow-sm transition-transform active:scale-95"
           >
             <HelpCircle className="h-3.5 w-3.5 text-[#19533D]" />
             Help
           </button>
         </div>
 
-        {/* Fleet illustration sitting neatly at lower-right above the sheet */}
-        <svg
-          viewBox="0 0 210 74"
-          className="pointer-events-none relative z-10 ml-auto mt-3 h-16 w-48"
-          fill="none"
-          aria-hidden="true"
-        >
-          {/* Commuter Van */}
-          <rect x="86" y="14" width="110" height="46" rx="12" fill="#F8FAFC" />
-          <path d="M168 14H184C191 14 196 19 196 26V36H168V14Z" fill="#D1FAE5" />
-          <rect x="96" y="21" width="28" height="14" rx="3" fill="#133A2C" />
-          <rect x="130" y="21" width="32" height="14" rx="3" fill="#133A2C" />
-          <circle cx="114" cy="60" r="9" fill="#0F172A" stroke="#E2E8F0" strokeWidth="2.5" />
-          <circle cx="174" cy="60" r="9" fill="#0F172A" stroke="#E2E8F0" strokeWidth="2.5" />
-
-          {/* Office Cab */}
-          <path
-            d="M14 48V38C14 33 17 29 22 29H54C59 29 64 32 67 36L76 41C79 42 81 45 81 48V56C81 58 79 60 77 60H18C16 60 14 58 14 56V48Z"
-            fill="#FBBF24"
-          />
-          <path d="M25 32H53L61 40H25V32Z" fill="#0F172A" fillOpacity="0.82" />
-          <circle cx="29" cy="60" r="8" fill="#0F172A" stroke="#FEF3C7" strokeWidth="2.5" />
-          <circle cx="67" cy="60" r="8" fill="#0F172A" stroke="#FEF3C7" strokeWidth="2.5" />
-        </svg>
+        {/* Spacer preserving visual breathing room for the fleet artwork */}
+        <div className="h-10" aria-hidden="true" />
       </div>
 
       {/* Rounded White Content Sheet */}
@@ -61,7 +60,10 @@ export function AuthLayout() {
 
       {/* Help Sheet */}
       <Sheet open={helpOpen} onOpenChange={setHelpOpen}>
-        <SheetContent side="bottom" className="rounded-t-3xl pb-[max(1.5rem,env(safe-area-inset-bottom))]">
+        <SheetContent
+          side="bottom"
+          className="rounded-t-3xl pb-[max(1.5rem,env(safe-area-inset-bottom))]"
+        >
           <div className="space-y-4">
             <SheetHeader>
               <SheetTitle>Login Help — RouteBuddy Noida</SheetTitle>
