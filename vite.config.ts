@@ -10,7 +10,12 @@ export default defineConfig(({ mode }) => ({
     react(),
     VitePWA({
       registerType: 'autoUpdate',
-      includeAssets: ['favicon.svg', 'icons/icon-192.svg', 'icons/icon-512.svg', 'offline.html'],
+      includeAssets: [
+        'favicon.svg',
+        'icons/icon-192.svg',
+        'icons/icon-512.svg',
+        'offline.html',
+      ],
       manifest: {
         name: 'RouteBuddy — Noida Commute & Fleet Marketplace',
         short_name: 'RouteBuddy',
@@ -58,14 +63,17 @@ export default defineConfig(({ mode }) => ({
         enabled: false,
       },
     }),
-    mode === 'analyze' &&
-      visualizer({
-        filename: 'dist/bundle-stats.html',
-        gzipSize: true,
-        brotliSize: true,
-        open: false,
-      }),
-  ].filter(Boolean),
+    ...(mode === 'analyze'
+      ? [
+          visualizer({
+            filename: 'dist/bundle-stats.html',
+            gzipSize: true,
+            brotliSize: true,
+            open: false,
+          }),
+        ]
+      : []),
+  ],
   resolve: {
     alias: {
       '@': path.resolve(process.cwd(), 'src'),
@@ -79,7 +87,11 @@ export default defineConfig(({ mode }) => ({
         manualChunks: {
           'react-vendor': ['react', 'react-dom', 'react-router-dom'],
           'query-state': ['@tanstack/react-query', 'zustand'],
-          'form-validation': ['react-hook-form', '@hookform/resolvers', 'zod'],
+          'form-validation': [
+            'react-hook-form',
+            '@hookform/resolvers',
+            'zod',
+          ],
         },
       },
     },
