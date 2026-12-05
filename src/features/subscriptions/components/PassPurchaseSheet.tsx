@@ -3,7 +3,7 @@ import { useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Sheet, SheetContent, SheetHeader, SheetTitle } from '@/components/ui/sheet';
 import { Switch } from '@/components/ui/switch';
-import { useRoutesSearch } from '@/features/routes/hooks/useRoutes';
+import { useInfiniteRoutes } from '@/features/routes/hooks/useRoutes';
 import { formatINR } from '@/lib/formatters';
 import { cn } from '@/lib/utils';
 import { usePurchasePass } from '../hooks/useSubscriptions';
@@ -22,10 +22,10 @@ export function PassPurchaseSheet({
   onOpenChange,
   onSuccess,
 }: PassPurchaseSheetProps) {
-  const { data: routesPage } = useRoutesSearch({});
+  const { data: routesPages } = useInfiniteRoutes({});
   const purchasePass = usePurchasePass();
 
-  const routes = routesPage?.items ?? [];
+  const routes = routesPages?.pages.flatMap((page) => page.items) ?? [];
   const [selectedRouteId, setSelectedRouteId] = useState<string>('');
   const [paymentMethod, setPaymentMethod] = useState<'upi_autopay' | 'routebuddy_credits'>(
     'upi_autopay',
